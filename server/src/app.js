@@ -17,9 +17,14 @@ import { createDashboardsRouter } from './routes/dashboards.js';
 export function createApp(db = defaultDb, { enableLogging = true } = {}) {
   const app = express();
 
+  const allowedOrigins = env.clientOrigin
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   app.use(
     cors({
-      origin: env.clientOrigin,
+      origin: allowedOrigins.includes('*') ? true : allowedOrigins,
       credentials: true,
     })
   );

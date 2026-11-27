@@ -1,4 +1,8 @@
-const API_BASE = '/api';
+export const BACKEND_URL = (
+  import.meta.env.VITE_API_URL || 'https://settle-smart-z9lk.onrender.com'
+).replace(/\/+$/, '');
+
+const API_BASE = `${BACKEND_URL}/api`;
 
 export function getToken() {
   return localStorage.getItem('settle_smart_token') || '';
