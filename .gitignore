@@ -25,3 +25,6 @@ server/uploads/
 .DS_Store
 *.log
 npm-debug.log*
+
+# Agent skills
+.agents/
