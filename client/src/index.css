@@ -4,9 +4,10 @@
 @layer base {
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #F4F7FB;
+    background-color: #F1F5F9;
     color: #0F172A;
     -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   h1, h2, h3, .font-display {
@@ -19,13 +20,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Clean blue range slider */
+/* Custom range slider */
 input[type="range"].ss-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 6px;
-  background: #E2E8F0;
+  background: #CBD5E1;
   border-radius: 9999px;
   outline: none;
   cursor: pointer;
@@ -34,12 +35,12 @@ input[type="range"].ss-slider {
 input[type="range"].ss-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   border-radius: 9999px;
   background: #2563EB;
   border: 2.5px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.4);
   transition: transform 0.12s ease;
 }
 
@@ -48,12 +49,12 @@ input[type="range"].ss-slider::-webkit-slider-thumb:hover {
 }
 
 input[type="range"].ss-slider::-moz-range-thumb {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   border-radius: 9999px;
   background: #2563EB;
   border: 2.5px solid #FFFFFF;
-  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 1px 4px rgba(37, 99, 235, 0.4);
 }
 
 .leaflet-container {

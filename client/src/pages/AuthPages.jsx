@@ -42,7 +42,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 bg-[#F4F7FB]">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-8 sm:py-12 pb-20 lg:pb-12 bg-[#F1F5F9]">
       <div className="w-full max-w-[420px] bg-white border border-slate-200 rounded-2xl p-8 shadow-sm space-y-6">
         <div className="space-y-1.5">
           <div className="mb-3">
@@ -159,7 +159,7 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 bg-[#F4F7FB]">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-8 sm:py-12 pb-20 lg:pb-12 bg-[#F1F5F9]">
       <div className="w-full max-w-[440px] bg-white border border-slate-200 rounded-2xl p-8 shadow-sm space-y-5">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold text-slate-900">Create your account</h1>
@@ -331,7 +331,7 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 bg-[#F4F7FB]">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-8 sm:py-12 pb-20 lg:pb-12 bg-[#F1F5F9]">
       <div className="w-full max-w-[420px] bg-white border border-slate-200 rounded-2xl p-8 space-y-5 shadow-sm">
         <h1 className="text-xl font-bold text-slate-900">Reset your password</h1>
 

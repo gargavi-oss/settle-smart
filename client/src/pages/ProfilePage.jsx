@@ -34,8 +34,8 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F4F7FB]">
-      <div className="bg-gradient-to-r from-[#0F172A] to-[#1E293B] text-white border-b border-slate-800">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F1F5F9] pb-20 lg:pb-8">
+      <div className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#172554] text-white border-b border-slate-800">
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 py-7">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 mb-1">
             <User className="w-3.5 h-3.5" /> Account Settings

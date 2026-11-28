@@ -13,6 +13,8 @@ import {
   X,
   Info,
   Compass,
+  List,
+  Map as MapIcon,
 } from 'lucide-react';
 import { apiRequest } from '../lib/api.js';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -91,6 +93,7 @@ export default function MatchFinderPage() {
   const [sortBy, setSortBy] = useState('match');
   const [visibleAmenities, setVisibleAmenities] = useState(['hospital', 'school', 'grocery']);
   const [weightsOpen, setWeightsOpen] = useState(false);
+  const [mobileView, setMobileView] = useState('list');
   const [loading, setLoading] = useState(true);
   const [savingMsg, setSavingMsg] = useState('');
 
@@ -212,23 +215,23 @@ export default function MatchFinderPage() {
   });
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F4F7FB]">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F1F5F9] pb-20 lg:pb-8">
       {/* Rich Navy Header Banner */}
-      <div className="bg-gradient-to-r from-[#0F172A] to-[#1E293B] text-white border-b border-slate-800">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#172554] text-white border-b border-slate-800">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 mb-1">
               <Compass className="w-3.5 h-3.5" /> Neighbourhood Match Finder
             </div>
-            <h1 className="text-2xl font-bold tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
               Find the Best Area for Your Budget & Commute
             </h1>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => setWeightsOpen(true)}
-              className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-blue-300" />
               What Matters Most
@@ -236,7 +239,7 @@ export default function MatchFinderPage() {
             <button
               type="button"
               onClick={() => runMatching(prefs, true)}
-              className="px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+              className="flex-1 sm:flex-none px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
             >
               Save Preferences
             </button>
@@ -244,11 +247,11 @@ export default function MatchFinderPage() {
         </div>
       </div>
 
-      {/* Filter Bar */}
+      {/* Responsive Filter Grid */}
       <div className="bg-white border-b border-slate-200 shadow-2xs">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center gap-4">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
           <div className="flex flex-col">
-            <span className="text-[11px] font-semibold text-slate-500 px-1">Office / College</span>
+            <span className="text-[11px] font-semibold text-slate-500 mb-1">Office / College</span>
             <select
               value={prefs.workplaceName}
               onChange={(e) => {
@@ -264,7 +267,7 @@ export default function MatchFinderPage() {
                   runMatching(updated, false);
                 }
               }}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#2563EB]"
             >
               {WORKPLACE_PRESETS.map((w) => (
                 <option key={w.name} value={w.name}>
@@ -275,10 +278,10 @@ export default function MatchFinderPage() {
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[11px] font-semibold text-slate-500 px-1 tabular-nums">
+            <span className="text-[11px] font-semibold text-slate-500 mb-1 tabular-nums">
               Max Rent: ₹{Number(prefs.monthlyBudgetMax).toLocaleString('en-IN')}
             </span>
-            <div className="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 w-44 flex items-center">
+            <div className="px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 flex items-center">
               <input
                 type="range"
                 min={10000}
@@ -294,10 +297,10 @@ export default function MatchFinderPage() {
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[11px] font-semibold text-slate-500 px-1 tabular-nums">
+            <span className="text-[11px] font-semibold text-slate-500 mb-1 tabular-nums">
               Max Travel: {prefs.maxCommuteMinutes} mins
             </span>
-            <div className="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 w-36 flex items-center">
+            <div className="px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 flex items-center">
               <input
                 type="range"
                 min={10}
@@ -313,7 +316,7 @@ export default function MatchFinderPage() {
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[11px] font-semibold text-slate-500 px-1">Flat Size</span>
+            <span className="text-[11px] font-semibold text-slate-500 mb-1">Flat Size</span>
             <select
               value={prefs.preferredPropertyType}
               onChange={(e) => {
@@ -321,7 +324,7 @@ export default function MatchFinderPage() {
                 setPrefs(updated);
                 runMatching(updated, false);
               }}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800"
             >
               <option value="1BHK">1 BHK</option>
               <option value="2BHK">2 BHK</option>
@@ -330,7 +333,7 @@ export default function MatchFinderPage() {
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[11px] font-semibold text-slate-500 px-1">Who&apos;s Moving</span>
+            <span className="text-[11px] font-semibold text-slate-500 mb-1">Who&apos;s Moving</span>
             <select
               value={prefs.householdStatus}
               onChange={(e) => {
@@ -338,7 +341,7 @@ export default function MatchFinderPage() {
                 setPrefs(updated);
                 runMatching(updated, false);
               }}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800"
             >
               <option value="family">Family</option>
               <option value="bachelor">Working / Bachelor</option>
@@ -347,7 +350,7 @@ export default function MatchFinderPage() {
           </div>
 
           <div className="flex flex-col">
-            <span className="text-[11px] font-semibold text-slate-500 px-1">Commute By</span>
+            <span className="text-[11px] font-semibold text-slate-500 mb-1">Commute By</span>
             <select
               value={prefs.transportMode}
               onChange={(e) => {
@@ -355,7 +358,7 @@ export default function MatchFinderPage() {
                 setPrefs(updated);
                 runMatching(updated, false);
               }}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800"
+              className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800"
             >
               <option value="two_wheeler">Two-Wheeler</option>
               <option value="car">Car</option>
@@ -366,21 +369,43 @@ export default function MatchFinderPage() {
         </div>
       </div>
 
-      {/* Split View */}
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-6">
+      {/* Main Content */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 sm:py-6">
         {savingMsg && (
-          <div className="mb-4 px-4 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4" />
+          <div className="mb-4 px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
             {savingMsg}
           </div>
         )}
 
+        {/* Mobile List/Map Toggle */}
+        <div className="lg:hidden flex items-center gap-2 mb-4 bg-white p-1 rounded-xl border border-slate-200 shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setMobileView('list')}
+            className={`flex-1 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+              mobileView === 'list' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
+            }`}
+          >
+            <List className="w-4 h-4" /> List ({sortedRecommendations.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileView('map')}
+            className={`flex-1 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+              mobileView === 'map' ? 'bg-[#2563EB] text-white' : 'text-slate-600'
+            }`}
+          >
+            <MapIcon className="w-4 h-4" /> Map View
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left: Ranked Neighbourhoods */}
-          <section className="lg:col-span-6 space-y-3.5">
+          <section className={`lg:col-span-6 space-y-3.5 ${mobileView === 'map' ? 'hidden lg:block' : 'block'}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900">
                   Top Neighbourhoods for You ({sortedRecommendations.length})
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -412,7 +437,7 @@ export default function MatchFinderPage() {
             </div>
 
             {loading ? (
-              <div className="bg-white border border-slate-200 rounded-xl p-10 text-center text-sm text-slate-500">
+              <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center text-sm text-slate-500">
                 Finding the best neighbourhoods for you...
               </div>
             ) : (
@@ -427,15 +452,15 @@ export default function MatchFinderPage() {
                     <div
                       key={item.localityId}
                       onClick={() => setSelectedLocalityId(item.localityId)}
-                      className={`bg-white rounded-xl p-5 border transition-all cursor-pointer space-y-3 ${
+                      className={`bg-white rounded-2xl p-4 sm:p-5 border transition-all cursor-pointer space-y-3 ${
                         isSelected
                           ? 'border-[#2563EB] ring-2 ring-blue-500/15 shadow-sm'
                           : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-xs font-bold text-[#2563EB] bg-blue-50 px-2 py-0.5 rounded-md tabular-nums">
                               #{idx + 1}
                             </span>
@@ -443,10 +468,10 @@ export default function MatchFinderPage() {
                               {item.locality.name}, {item.locality.city}
                             </h3>
                           </div>
-                          <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 tabular-nums pt-0.5">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 tabular-nums pt-0.5">
                             {item.rentalEstimate && (
                               <span>
-                                {item.rentalEstimate.propertyType} Rent:{' '}
+                                {item.rentalEstimate.propertyType}:{' '}
                                 <strong className="text-slate-800 font-semibold">
                                   ₹{item.rentalEstimate.min.toLocaleString('en-IN')}–₹
                                   {item.rentalEstimate.max.toLocaleString('en-IN')}
@@ -455,7 +480,7 @@ export default function MatchFinderPage() {
                             )}
                             {item.commuteEstimate.minutes !== null && (
                               <span className="inline-flex items-center gap-1">
-                                <Clock className="w-3.5 h-3.5 text-slate-400" />
+                                <Clock className="w-3.5 h-3.5 text-amber-500" />
                                 <strong className="text-slate-800 font-semibold">
                                   ~{item.commuteEstimate.minutes} mins
                                 </strong>{' '}
@@ -466,9 +491,9 @@ export default function MatchFinderPage() {
                         </div>
 
                         <div className="text-right shrink-0">
-                          <div className="inline-flex items-baseline gap-1 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700">
-                            <span className="text-base font-bold tabular-nums">{item.matchScore}%</span>
-                            <span className="text-[11px] font-medium">Match</span>
+                          <div className="inline-flex items-baseline gap-1 px-2.5 sm:px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700">
+                            <span className="text-sm sm:text-base font-bold tabular-nums">{item.matchScore}%</span>
+                            <span className="text-[10px] sm:text-[11px] font-medium">Match</span>
                           </div>
                         </div>
                       </div>
@@ -567,8 +592,8 @@ export default function MatchFinderPage() {
           </section>
 
           {/* Right: Sticky Map */}
-          <section className="lg:col-span-6 lg:sticky lg:top-20 space-y-3">
-            <div className="bg-white border border-slate-200 rounded-xl p-3.5 space-y-3 shadow-2xs">
+          <section className={`lg:col-span-6 lg:sticky lg:top-20 space-y-3 ${mobileView === 'list' ? 'hidden lg:block' : 'block'}`}>
+            <div className="bg-white border border-slate-200 rounded-2xl p-3.5 space-y-3 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                 <span className="text-xs font-semibold text-slate-700">Show on Map:</span>
                 <div className="flex flex-wrap gap-1.5">
@@ -576,7 +601,7 @@ export default function MatchFinderPage() {
                     { id: 'hospital', label: 'Hospitals' },
                     { id: 'school', label: 'Schools' },
                     { id: 'grocery', label: 'Markets' },
-                    { id: 'transit', label: 'Bus / Transit' },
+                    { id: 'transit', label: 'Transit' },
                     { id: 'park', label: 'Parks' },
                   ].map((layer) => {
                     const active = visibleAmenities.includes(layer.id);
@@ -614,13 +639,13 @@ export default function MatchFinderPage() {
                   lng: prefs.workplaceLng,
                 }}
                 visibleAmenityTypes={visibleAmenities}
-                heightClass="h-[580px]"
+                heightClass="h-[420px] sm:h-[520px] lg:h-[580px]"
               />
 
               <div className="flex items-start gap-2 text-[11px] text-slate-500 px-1">
                 <Info className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                 <span>
-                  Click any area marker to view its match score and distance from your office.
+                  Tap any area marker to view its match score and distance from your office.
                 </span>
               </div>
             </div>
@@ -631,7 +656,7 @@ export default function MatchFinderPage() {
       {/* User-Friendly Priority Weights Modal */}
       {weightsOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-xl max-h-[90vh] overflow-y-auto">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-5 shadow-xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">What matters most to you?</h2>

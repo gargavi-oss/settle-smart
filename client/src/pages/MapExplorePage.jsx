@@ -64,27 +64,27 @@ export default function MapExplorePage() {
   }));
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F4F7FB]">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F1F5F9] pb-20 lg:pb-8">
       {/* Rich Navy Header */}
-      <div className="bg-gradient-to-r from-[#0F172A] to-[#1E293B] text-white border-b border-slate-800">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#172554] text-white border-b border-slate-800">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-300 mb-1">
               <MapPin className="w-3.5 h-3.5" /> Interactive Neighbourhood Explorer
             </div>
-            <h1 className="text-2xl font-bold tracking-tight">
-              Explore Neighbourhoods, Amenities & Resident Reviews
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
+              Explore Neighbourhoods, Amenities & Reviews
             </h1>
           </div>
           <span className="text-xs font-semibold bg-white/10 border border-white/15 px-3 py-1.5 rounded-full">
-            {localities.length} Neighbourhoods Indexed
+            {localities.length} Areas Indexed
           </span>
         </div>
       </div>
 
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-6 space-y-5">
-        <div className="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
-          <div className="flex flex-wrap items-center gap-2.5">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-5">
+        <div className="bg-white border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-2xs">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
@@ -92,7 +92,7 @@ export default function MapExplorePage() {
                 value={searchQ}
                 onChange={(e) => setSearchQ(e.target.value)}
                 placeholder="Search area or city..."
-                className="pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-sm w-64 focus:outline-none focus:border-[#2563EB]"
+                className="pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-sm w-full sm:w-64 focus:outline-none focus:border-[#2563EB]"
               />
             </div>
             <select
@@ -141,13 +141,13 @@ export default function MapExplorePage() {
               selectedLocalityId={selectedId}
               onSelectLocality={(id) => setSelectedId(id)}
               visibleAmenityTypes={visibleAmenities}
-              heightClass="h-[640px]"
+              heightClass="h-[360px] sm:h-[480px] lg:h-[620px]"
             />
           </div>
 
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 space-y-5 max-h-[640px] overflow-y-auto shadow-2xs">
+          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5 lg:max-h-[620px] lg:overflow-y-auto shadow-2xs">
             {!detail ? (
-              <div className="text-sm text-slate-500">Click any area on the map to see details.</div>
+              <div className="text-sm text-slate-500">Tap any area on the map to see details.</div>
             ) : (
               <>
                 <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-4">
@@ -158,7 +158,7 @@ export default function MapExplorePage() {
                     <p className="text-xs text-slate-500 mt-1">{detail.locality.dataFreshnessNote}</p>
                   </div>
                   {detail.locality.isVerified && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-semibold shrink-0">
                       <ShieldCheck className="w-3.5 h-3.5" /> Verified
                     </span>
                   )}
@@ -168,20 +168,20 @@ export default function MapExplorePage() {
 
                 {detail.metrics && (
                   <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-100">
+                    <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
                       <span className="text-slate-500 block">2BHK Rent Range</span>
                       <span className="font-bold text-slate-900 tabular-nums mt-0.5 block">
                         ₹{detail.metrics.rent2BhkMin.toLocaleString('en-IN')} – ₹
                         {detail.metrics.rent2BhkMax.toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-100">
+                    <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
                       <span className="text-slate-500 block">Safety Score</span>
                       <span className="font-bold text-emerald-700 tabular-nums mt-0.5 block">
                         {detail.metrics.safetyScore}/100
                       </span>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-amber-50/60 border border-amber-100">
+                    <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
                       <span className="text-slate-500 block">Walkability / Parks</span>
                       <span className="font-bold text-slate-900 tabular-nums mt-0.5 block">
                         {detail.metrics.walkabilityScore} / {detail.metrics.greenCoverScore}
@@ -209,13 +209,13 @@ export default function MapExplorePage() {
                         key={am.id}
                         className="flex items-center justify-between text-xs p-2.5 rounded-lg bg-slate-50 border border-slate-100"
                       >
-                        <div>
+                        <div className="min-w-0 pr-2">
                           <span className="font-medium text-slate-900">{am.name}</span>
                           <span className="ml-2 uppercase text-[10px] font-semibold text-[#2563EB]">
                             {am.category}
                           </span>
                         </div>
-                        <span className="text-slate-500 tabular-nums">{am.distanceKm} km</span>
+                        <span className="text-slate-500 tabular-nums shrink-0">{am.distanceKm} km</span>
                       </div>
                     ))}
                   </div>
